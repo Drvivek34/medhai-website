@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medhai Cloud — Digital Marketing & AI Solutions</title>
+    <meta name="description" content="Medhai Cloud offers digital marketing services, SEO, social media management, website creation, and AI upskilling courses for businesses.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a2e; line-height: 1.6; }
+        
+        /* Header */
+        header { background: #fff; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 100; }
+        .header-inner { max-width: 1100px; margin: 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 22px; font-weight: 700; color: #2563eb; text-decoration: none; }
+        .logo span { color: #1a1a2e; }
+        nav a { color: #4b5563; text-decoration: none; margin-left: 28px; font-size: 15px; font-weight: 500; transition: color 0.2s; }
+        nav a:hover { color: #2563eb; }
+        
+        /* Hero */
+        .hero { background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%); color: #fff; padding: 80px 24px; text-align: center; }
+        .hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.5px; }
+        .hero p { font-size: 18px; opacity: 0.9; max-width: 600px; margin: 0 auto 32px; }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 14px 32px; border-radius: 8px; font-size: 16px; font-weight: 600; text-decoration: none; transition: all 0.2s; display: inline-block; }
+        .btn-white { background: #fff; color: #2563eb; }
+        .btn-white:hover { background: #f0f4ff; transform: translateY(-1px); }
+        .btn-outline { border: 2px solid rgba(255,255,255,0.6); color: #fff; background: transparent; }
+        .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+        
+        /* Sections */
+        section { padding: 80px 24px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 12px; font-size: 32px; font-weight: 700; color: #1a1a2e; }
+        .section-subtitle { text-align: center; color: #6b7280; font-size: 17px; margin-bottom: 48px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        
+        /* Cards */
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+        .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 32px 24px; transition: all 0.2s; position: relative; }
+        .card:hover { border-color: #2563eb; box-shadow: 0 4px 20px rgba(37,99,235,0.08); transform: translateY(-2px); }
+        .card-badge { position: absolute; top: -10px; right: 20px; background: #2563eb; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .card h3 { font-size: 20px; margin-bottom: 8px; color: #1a1a2e; }
+        .card .price { font-size: 28px; font-weight: 800; color: #2563eb; margin: 12px 0; }
+        .card .price span { font-size: 14px; font-weight: 500; color: #6b7280; }
+        .card ul { list-style: none; margin-top: 16px; }
+        .card ul li { padding: 6px 0; color: #4b5563; font-size: 15px; display: flex; align-items: flex-start; gap: 8px; }
+        .card ul li::before { content: "✓"; color: #16a34a; font-weight: 700; flex-shrink: 0; }
+        .card .cta { display: block; text-align: center; margin-top: 20px; padding: 12px; background: #f0f4ff; color: #2563eb; border-radius: 8px; font-weight: 600; text-decoration: none; transition: background 0.2s; }
+        .card .cta:hover { background: #dbeafe; }
+        
+        /* Services list */
+        .service-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .service-item { display: flex; align-items: flex-start; gap: 14px; padding: 20px; background: #f9fafb; border-radius: 10px; }
+        .service-icon { width: 44px; height: 44px; background: #dbeafe; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+        .service-item h4 { font-size: 16px; margin-bottom: 4px; }
+        .service-item p { font-size: 14px; color: #6b7280; }
+        
+        /* AI Courses */
+        .courses-bg { background: #f9fafb; }
+        
+        /* A la carte */
+        .ala-table { width: 100%; border-collapse: collapse; max-width: 700px; margin: 0 auto; }
+        .ala-table th, .ala-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+        .ala-table th { background: #f9fafb; font-weight: 600; color: #374151; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .ala-table td { font-size: 15px; }
+        .ala-table .price-cell { font-weight: 700; color: #2563eb; white-space: nowrap; }
+        
+        /* Contact */
+        .contact-bg { background: #1e3a5f; color: #fff; }
+        .contact-bg .section-title { color: #fff; }
+        .contact-bg .section-subtitle { color: rgba(255,255,255,0.7); }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; }
+        .contact-card { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 28px; border: 1px solid rgba(255,255,255,0.12); }
+        .contact-card h3 { font-size: 18px; margin-bottom: 12px; }
+        .contact-card p { color: rgba(255,255,255,0.8); font-size: 15px; line-height: 1.8; }
+        .contact-card a { color: #93c5fd; text-decoration: none; }
+        .contact-card a:hover { text-decoration: underline; }
+        
+        /* Footer */
+        footer { background: #111827; color: #9ca3af; padding: 32px 24px; text-align: center; font-size: 14px; }
+        footer a { color: #93c5fd; text-decoration: none; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 16px; }
+            .section-title { font-size: 26px; }
+            nav a { margin-left: 16px; font-size: 14px; }
+            .header-inner { padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <a href="#" class="logo">Medhai<span>Cloud</span></a>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#courses">AI Courses</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Grow Your Business<br>With Smart Digital Marketing</h1>
+    <p>We help businesses build their online presence through social media, SEO, website creation, and AI-powered solutions.</p>
+    <div class="hero-buttons">
+        <a href="#pricing" class="btn btn-white">View Plans</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+</section>
+
+<section id="services">
+    <div class="container">
+        <h2 class="section-title">What We Do</h2>
+        <p class="section-subtitle">End-to-end digital marketing and technology solutions for businesses of all sizes.</p>
+        <div class="service-list">
+            <div class="service-item">
+                <div class="service-icon">📱</div>
+                <div>
+                    <h4>Social Media Marketing</h4>
+                    <p>Instagram, Facebook, YouTube, LinkedIn — content strategy, posting, and growth.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🔍</div>
+                <div>
+                    <h4>SEO & Search Marketing</h4>
+                    <p>Keyword research, on-page SEO, technical audits, and Google ranking improvement.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🌐</div>
+                <div>
+                    <h4>Website Creation</h4>
+                    <p>Professional websites — static, dynamic, CMS-based, e-commerce, and landing pages.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🎬</div>
+                <div>
+                    <h4>Video & Reels</h4>
+                    <p>YouTube video production, Instagram reels, short-form content editing.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">📊</div>
+                <div>
+                    <h4>Google Ads & PPC</h4>
+                    <p>Campaign setup, keyword targeting, bid management, and performance tracking.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🤝</div>
+                <div>
+                    <h4>Sponsorships & Brand Deals</h4>
+                    <p>Brand collaboration coordination, influencer partnerships, and deal negotiation.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🤖</div>
+                <div>
+                    <h4>AI Automation</h4>
+                    <p>Chatbots, email automation, AI-powered customer engagement, and workflow automation.</p>
+                </div>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">📈</div>
+                <div>
+                    <h4>Analytics & Reporting</h4>
+                    <p>Monthly performance reports, ROI tracking, and data-driven strategy adjustments.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pricing">
+    <div class="container">
+        <h2 class="section-title">Digital Marketing Plans</h2>
+        <p class="section-subtitle">Flexible monthly plans. Scale up or down anytime.</p>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Starter</h3>
+                <p style="color:#6b7280;font-size:14px;">For small businesses getting started online</p>
+                <div class="price">₹99<span> /month</span></div>
+                <ul>
+                    <li>12 social media posts/month</li>
+                    <li>2 platforms (Instagram + Facebook)</li>
+                    <li>Content calendar</li>
+                    <li>Basic analytics report</li>
+                    <li>Hashtag research</li>
+                </ul>
+                <a href="#contact" class="cta">Get Started</a>
+            </div>
+            <div class="card">
+                <div class="card-badge">Popular</div>
+                <h3>Growth</h3>
+                <p style="color:#6b7280;font-size:14px;">For businesses ready to scale their presence</p>
+                <div class="price">₹299<span> /month</span></div>
+                <ul>
+                    <li>20 social media posts/month</li>
+                    <li>3 platforms</li>
+                    <li>SEO audit + keyword research</li>
+                    <li>Google My Business optimization</li>
+                    <li>Monthly performance report</li>
+                    <li>Competitor analysis</li>
+                </ul>
+                <a href="#contact" class="cta">Get Started</a>
+            </div>
+            <div class="card">
+                <h3>Professional</h3>
+                <p style="color:#6b7280;font-size:14px;">Complete marketing for growing brands</p>
+                <div class="price">₹599<span> /month</span></div>
+                <ul>
+                    <li>30 social media posts/month</li>
+                    <li>All major platforms</li>
+                    <li>Full SEO (on-page + off-page)</li>
+                    <li>Google Ads management</li>
+                    <li>Blog content (2 posts/month)</li>
+                    <li>Weekly analytics report</li>
+                    <li>WhatsApp marketing setup</li>
+                </ul>
+                <a href="#contact" class="cta">Get Started</a>
+            </div>
+            <div class="card">
+                <h3>Enterprise</h3>
+                <p style="color:#6b7280;font-size:14px;">Full-service digital presence management</p>
+                <div class="price">₹999<span> /month</span></div>
+                <ul>
+                    <li>Unlimited social media posts</li>
+                    <li>All platforms + YouTube</li>
+                    <li>Advanced SEO + link building</li>
+                    <li>Google + Meta Ads management</li>
+                    <li>YouTube video editing (4/month)</li>
+                    <li>Reel creation (8/month)</li>
+                    <li>Dedicated account manager</li>
+                    <li>Priority support via WhatsApp</li>
+                </ul>
+                <a href="#contact" class="cta">Get Started</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2 class="section-title">À La Carte Services</h2>
+        <p class="section-subtitle">One-time services. No commitment required.</p>
+        <table class="ala-table">
+            <thead>
+                <tr>
+                    <th>Service</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Website Creation (Static — up to 5 pages)</td>
+                    <td class="price-cell">₹2,999</td>
+                </tr>
+                <tr>
+                    <td>Website Creation (Dynamic / CMS — WordPress etc.)</td>
+                    <td class="price-cell">₹4,999</td>
+                </tr>
+                <tr>
+                    <td>SEO Audit + Detailed Report</td>
+                    <td class="price-cell">₹499</td>
+                </tr>
+                <tr>
+                    <td>YouTube Video Editing (per video)</td>
+                    <td class="price-cell">₹199</td>
+                </tr>
+                <tr>
+                    <td>Instagram Reel Creation (per reel)</td>
+                    <td class="price-cell">₹99</td>
+                </tr>
+                <tr>
+                    <td>Google Ads Setup + 1 Month Management</td>
+                    <td class="price-cell">₹1,499</td>
+                </tr>
+                <tr>
+                    <td>Sponsorship / Brand Deal Coordination</td>
+                    <td class="price-cell">Commission-based</td>
+                </tr>
+                <tr>
+                    <td>Email Marketing Campaign Setup</td>
+                    <td class="price-cell">₹799</td>
+                </tr>
+                <tr>
+                    <td>Landing Page Design + Build</td>
+                    <td class="price-cell">₹1,999</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section id="courses" class="courses-bg">
+    <div class="container">
+        <h2 class="section-title">AI Upskilling Courses</h2>
+        <p class="section-subtitle">Train your team on AI tools that actually save time. Practical, hands-on sessions.</p>
+        <div class="card-grid">
+            <div class="card">
+                <h3>AI for Business</h3>
+                <p style="color:#6b7280;font-size:14px;">Learn to use ChatGPT, Claude & AI assistants for daily work</p>
+                <div class="price">₹49<span> /seat</span></div>
+                <ul>
+                    <li>90-minute online seminar</li>
+                    <li>Prompt engineering basics</li>
+                    <li>Real business use cases</li>
+                    <li>Email, report, content drafting with AI</li>
+                    <li>Q&A session included</li>
+                    <li>Recording provided</li>
+                </ul>
+                <a href="#contact" class="cta">Book a Session</a>
+            </div>
+            <div class="card">
+                <div class="card-badge">New</div>
+                <h3>AI Agents Workshop</h3>
+                <p style="color:#6b7280;font-size:14px;">Build and deploy AI agents for automation</p>
+                <div class="price">₹99<span> /seat</span></div>
+                <ul>
+                    <li>2-hour hands-on workshop</li>
+                    <li>What are AI agents & how they work</li>
+                    <li>Build a simple agent live</li>
+                    <li>Automation workflows</li>
+                    <li>Tool integration (email, CRM, etc.)</li>
+                    <li>Post-workshop support</li>
+                </ul>
+                <a href="#contact" class="cta">Book a Session</a>
+            </div>
+            <div class="card">
+                <h3>Corporate Training</h3>
+                <p style="color:#6b7280;font-size:14px;">Custom AI training for your organisation</p>
+                <div class="price">Contact Us</div>
+                <ul>
+                    <li>Customised curriculum for your industry</li>
+                    <li>In-person or online delivery</li>
+                    <li>Team size: 10–500 seats</li>
+                    <li>Pre-training needs assessment</li>
+                    <li>Post-training certification</li>
+                    <li>Follow-up sessions available</li>
+                </ul>
+                <a href="#contact" class="cta">Enquire Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact-bg">
+    <div class="container">
+        <h2 class="section-title">Get in Touch</h2>
+        <p class="section-subtitle">Ready to grow your business? Reach out and we'll get back to you within 24 hours.</p>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>📧 Email</h3>
+                <p>
+                    <a href="mailto:replies@medhai.cloud">replies@medhai.cloud</a><br>
+                    <a href="mailto:service@medhai.cloud">service@medhai.cloud</a>
+                </p>
+            </div>
+            <div class="contact-card">
+                <h3>📱 WhatsApp</h3>
+                <p>
+                    <a href="https://wa.me/918141021995">+91 81410 21995</a><br>
+                    <span style="font-size:13px;opacity:0.7;">Click to chat directly</span>
+                </p>
+            </div>
+            <div class="contact-card">
+                <h3>📍 Address</h3>
+                <p>
+                    Medhai Cloud<br>
+                    PTV Digital Holdings<br>
+                    6/54 Nidhi Flats, Naranpura<br>
+                    Ahmedabad, Gujarat — 380013
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2026 Medhai Cloud — PTV Digital Holdings. All rights reserved.</p>
+    <p style="margin-top:8px;">
+        <a href="mailto:replies@medhai.cloud">Contact</a> · 
+        <a href="https://wa.me/918141021995">WhatsApp</a>
+    </p>
+</footer>
+
+</body>
+</html>
